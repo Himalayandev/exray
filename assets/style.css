@@ -1,0 +1,744 @@
+/* exray // Apple Pro Obsidian Dark-Mode Workstation Stylesheet */
+
+:root {
+    --bg-canvas: #09090B;
+    --bg-surface: #111114;
+    --bg-inset: #18181D;
+    --bg-hover: rgba(255, 255, 255, 0.03);
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-divider: #1F1F24;
+    --text-primary: #F4F4F5;
+    --text-secondary: #A1A1AA;
+    --text-muted: #8E8E93;
+    --accent-blue: #0A84FF;
+    --accent-low: #30D158;
+    --accent-med: #FF9F0A;
+    --accent-high: #FF453A;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+    --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", monospace;
+}
+
+/* Hide Streamlit branding noise WITHOUT hiding the sidebar expand button */
+#MainMenu,
+footer,
+.stDeployButton,
+[data-testid="stAppDeployButton"],
+[data-testid="stToolbarActions"],
+[data-testid="stMainMenu"],
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+header[data-testid="stHeader"] {
+    background-color: transparent !important;
+    pointer-events: none !important;
+}
+
+[data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarCollapseButton"] {
+    pointer-events: auto !important;
+    visibility: visible !important;
+    display: inline-flex !important;
+    color: var(--text-secondary) !important;
+    background-color: rgba(17, 17, 20, 0.85) !important;
+    border: 1px solid var(--border-hairline) !important;
+    border-radius: 8px !important;
+}
+
+[data-testid="stExpandSidebarButton"]:hover,
+[data-testid="stSidebarCollapseButton"]:hover {
+    color: var(--text-primary) !important;
+    border-color: var(--accent-blue) !important;
+}
+
+/* Base Canvas with subtle top ambient spotlight */
+.stApp {
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(ellipse 80% 35% at 50% -10%, rgba(10, 132, 255, 0.08), transparent);
+    background-repeat: no-repeat;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp p, .stApp label, .stApp button {
+    font-family: var(--font-sans);
+}
+
+.block-container {
+    padding-top: 2.1rem !important;
+    padding-bottom: 2.25rem !important;
+    padding-left: 1.75rem !important;
+    padding-right: 1.75rem !important;
+    max-width: 1440px !important;
+}
+
+/* Inspector Sidebar Rail */
+section[data-testid="stSidebar"] {
+    background-color: #0B0B0E !important;
+    border-right: 1px solid var(--border-hairline) !important;
+}
+
+section[data-testid="stSidebar"] .block-container {
+    padding-top: 1.15rem !important;
+    padding-left: 0.95rem !important;
+    padding-right: 0.95rem !important;
+}
+
+/* Fix truncated uploader instructions */
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
+    background-color: var(--bg-surface) !important;
+    border: 1px dashed rgba(255, 255, 255, 0.14) !important;
+    border-radius: 10px !important;
+    padding: 0.7rem 0.75rem !important;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"]:hover {
+    border-color: var(--accent-blue) !important;
+    background-color: var(--bg-inset) !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzoneInstructions"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.15rem !important;
+    overflow: visible !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzoneInstructions"] span,
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzoneInstructions"] small {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.72rem !important;
+    line-height: 1.35 !important;
+    color: var(--text-muted) !important;
+}
+
+/* Sidebar Sample Pill Buttons (sans-serif, active vs inactive state) */
+section[data-testid="stSidebar"] .stButton > button {
+    border-radius: 999px !important;
+    padding: 0.38rem 0.85rem !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+    justify-content: flex-start !important;
+    transition: all 0.16s ease;
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"] {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-hairline) !important;
+    color: var(--text-secondary) !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {
+    background-color: var(--bg-inset) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    color: var(--text-primary) !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+    background-color: rgba(10, 132, 255, 0.14) !important;
+    border: 1px solid rgba(10, 132, 255, 0.55) !important;
+    color: #FFFFFF !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Native expanders & download buttons */
+div[data-testid="stExpander"] {
+    border: 1px solid var(--border-hairline) !important;
+    background-color: var(--bg-surface) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] summary p {
+    font-family: var(--font-sans) !important;
+    font-size: 0.82rem !important;
+    font-weight: 500 !important;
+}
+
+.stDownloadButton > button {
+    font-family: var(--font-sans) !important;
+    font-size: 0.81rem !important;
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+    border: 1px solid var(--border-hairline) !important;
+    background-color: var(--bg-inset) !important;
+    color: var(--text-primary) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.stDownloadButton > button:hover {
+    border-color: var(--accent-blue) !important;
+    color: var(--accent-blue) !important;
+}
+
+/* Sleek Unified Top Header Bar */
+.exray-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 0.85rem 0;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.exray-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 0.72rem;
+}
+
+.exray-logo-img {
+    width: 28px;
+    height: 28px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.exray-wordmark {
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.exray-header-divider {
+    width: 1px;
+    height: 14px;
+    background-color: var(--border-hairline);
+}
+
+.exray-subtitle {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: -0.01em;
+}
+
+.exray-active-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    border-radius: 999px;
+    padding: 0.28rem 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: var(--text-primary);
+}
+
+.exray-arch-chip {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    background-color: rgba(10, 132, 255, 0.12);
+    border: 1px solid rgba(10, 132, 255, 0.28);
+    border-radius: 999px;
+    padding: 0.08rem 0.45rem;
+}
+
+/* macOS Pro Obsidian Elevated Cards */
+.exray-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px rgba(0, 0, 0, 0.35);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 0.9rem;
+}
+
+.exray-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.7rem;
+}
+
+.exray-card-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+
+.exray-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Verdict Strip */
+.exray-verdict-strip {
+    display: grid;
+    grid-template-columns: auto 1fr 1.2fr;
+    gap: 1.25rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px rgba(0, 0, 0, 0.35);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    align-items: center;
+}
+
+@media (max-width: 1120px) {
+    .exray-verdict-strip {
+        grid-template-columns: 1fr;
+    }
+}
+
+.exray-gauge-cluster {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-right: 0.5rem;
+}
+
+/* Pure CSS Conic-Gradient Radial Gauge */
+.exray-ring-outer {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.exray-ring-inner {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background-color: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.exray-ring-score {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.05;
+}
+
+.exray-ring-denom {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    color: var(--text-muted);
+    line-height: 1.1;
+}
+
+/* 5-KPI Hairline Stat Strip */
+.exray-stat-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-left: 1px solid var(--border-divider);
+    padding-left: 0.4rem;
+}
+
+.exray-stat-cell {
+    padding: 0.25rem 0.75rem;
+    border-right: 1px solid var(--border-divider);
+}
+
+.exray-stat-cell:last-child {
+    border-right: none;
+}
+
+.exray-stat-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+}
+
+.exray-stat-val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Ledger Column */
+.exray-ledger-col {
+    border-left: 1px solid var(--border-divider);
+    padding-left: 1.1rem;
+}
+
+.exray-ledger-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.79rem;
+    line-height: 1.48;
+    margin-bottom: 0.24rem;
+    color: var(--text-secondary);
+}
+
+.exray-ledger-item strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.exray-ledger-pts {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.74rem;
+    font-weight: 600;
+    min-width: 34px;
+    color: var(--accent-med);
+}
+
+.exray-ledger-pts-crit {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.74rem;
+    font-weight: 600;
+    min-width: 34px;
+    color: var(--accent-high);
+}
+
+/* Semantic Pill Badges */
+.exray-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.36rem;
+    font-family: var(--font-sans);
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.24rem 0.62rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.exray-badge-low {
+    color: var(--accent-low);
+    background-color: rgba(48, 209, 88, 0.11);
+    border-color: rgba(48, 209, 88, 0.32);
+}
+
+.exray-badge-medium {
+    color: var(--accent-med);
+    background-color: rgba(255, 159, 10, 0.11);
+    border-color: rgba(255, 159, 10, 0.34);
+}
+
+.exray-badge-high {
+    color: var(--accent-high);
+    background-color: rgba(255, 69, 58, 0.12);
+    border-color: rgba(255, 69, 58, 0.35);
+}
+
+.exray-badge-info {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: #5AC8FA;
+    background-color: rgba(10, 132, 255, 0.10);
+    border-color: rgba(10, 132, 255, 0.28);
+    border-radius: 6px;
+}
+
+.exray-badge-muted {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background-color: var(--bg-inset);
+    border-color: var(--border-hairline);
+    border-radius: 6px;
+}
+
+/* Borderless Key-Value Rows */
+.exray-kv-list {
+    width: 100%;
+}
+
+.exray-kv-row {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.46rem 0;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.exray-kv-row:last-child {
+    border-bottom: none;
+}
+
+.exray-kv-key {
+    font-family: var(--font-sans);
+    font-size: 0.79rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.exray-kv-val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.79rem;
+    color: var(--text-primary);
+    min-width: 0;
+}
+
+.exray-hash-val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding: 0.18rem 0.45rem;
+    background-color: var(--bg-inset);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 6px;
+}
+
+/* Hairline Data Tables */
+.exray-data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.exray-data-table th {
+    text-align: left;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.exray-data-table td {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.78rem;
+    padding: 0.44rem 0.6rem;
+    border-bottom: 1px solid var(--border-divider);
+    color: var(--text-primary);
+    transition: background-color 0.12s ease;
+}
+
+.exray-data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.exray-data-table tbody tr:hover td {
+    background-color: var(--bg-hover);
+}
+
+.exray-ep-row td {
+    background-color: rgba(10, 132, 255, 0.07);
+}
+
+.exray-ep-row td:first-child {
+    box-shadow: inset 3px 0 0 var(--accent-blue);
+}
+
+/* Mitigations Pills */
+.exray-mit-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.exray-mit-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.34rem 0.7rem;
+    border-radius: 8px;
+    background-color: var(--bg-inset);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--font-sans);
+    font-size: 0.79rem;
+}
+
+.exray-mit-name {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.exray-mit-active {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--accent-low);
+}
+
+.exray-mit-off {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+/* Proportional Section Layout Strip (Pure CSS Flexbox) */
+.exray-binmap-bar {
+    display: flex;
+    width: 100%;
+    height: 18px;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: var(--bg-inset);
+    border: 1px solid var(--border-hairline);
+    gap: 1.5px;
+}
+
+.exray-binmap-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1.15rem;
+    margin-top: 0.75rem;
+}
+
+.exray-binmap-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.exray-binmap-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* Disassembly Multi-Token Syntax Highlighting */
+.asm-cf { color: #FF6B6B; font-weight: 600; }
+.asm-op { color: #5AC8FA; font-weight: 600; }
+.asm-reg { color: #BF5AF2; }
+.asm-imm { color: #FFD60A; }
+.asm-ptr { color: #8E8E93; }
+
+.exray-tag-call { color: #FF6B6B; font-weight: 600; }
+.exray-tag-branch { color: #FF9F0A; font-weight: 600; }
+.exray-tag-trap { color: #FF453A; font-weight: 600; }
+.exray-tag-ret { color: #30D158; font-weight: 600; }
+
+/* Sidebar Offline Status Card with Pulsing Emerald Dot */
+@keyframes exray-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.55);
+    }
+    50% {
+        box-shadow: 0 0 0 5px rgba(48, 209, 88, 0);
+    }
+}
+
+.exray-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-low);
+    display: inline-block;
+    animation: exray-pulse 2.2s infinite;
+    flex-shrink: 0;
+}
+
+.exray-sidebar-title {
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 0.45rem;
+}
+
+.exray-sidebar-status {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    padding: 0.7rem 0.85rem;
+    margin-top: 0.85rem;
+    font-size: 0.77rem;
+}
+
+/* Segmented / Underline Tabs with Apple Blue Indicator */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 0.35rem;
+    border-bottom: 1px solid var(--border-hairline);
+    margin-bottom: 0.9rem;
+    padding-bottom: 0;
+}
+
+.stTabs [data-baseweb="tab"] {
+    font-family: var(--font-sans) !important;
+    font-size: 0.83rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--text-muted) !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 6px 6px 0 0 !important;
+    padding: 0.5rem 0.85rem !important;
+    transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease !important;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    color: var(--text-primary) !important;
+    background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #FFFFFF !important;
+    background-color: rgba(10, 132, 255, 0.08) !important;
+    border-bottom: 2px solid var(--accent-blue) !important;
+}

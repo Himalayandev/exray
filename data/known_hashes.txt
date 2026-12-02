@@ -1,0 +1,10 @@
+# exray local SHA-256 watchlist
+# Format: <sha256_hex>,<label>
+# Blank lines and lines starting with '#' are ignored.
+
+# Standard harmless EICAR test file SHA-256 reference
+275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f,TEST_EICAR_REFERENCE
+
+# Documented synthetic reference threat labels for offline verification
+000000000000000000000000000000000000000000000000000000000000dead,SYNTHETIC_DROPPER_REF_01
+111111111111111111111111111111111111111111111111111111111111beef,SYNTHETIC_LOADER_REF_02
